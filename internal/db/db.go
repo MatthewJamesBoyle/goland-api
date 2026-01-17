@@ -3,7 +3,8 @@ package db
 import (
 	"context"
 	"fmt"
-	"github.com/jackc/pgx/v4/pgxpool"
+
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 type Item struct {
@@ -18,7 +19,7 @@ type DB struct {
 func New(user, password, dbname, host string, port int) (*DB, error) {
 	connStr := fmt.Sprintf("postgres://%s:%s@%s:%d/%s", user, password, host, port, dbname)
 
-	pool, err := pgxpool.Connect(context.Background(), connStr)
+	pool, err := pgxpool.New(context.Background(), connStr)
 	if err != nil {
 		return nil, fmt.Errorf("failed to conntect to the db: %w", err)
 	}
